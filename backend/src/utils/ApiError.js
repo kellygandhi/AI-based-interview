@@ -1,0 +1,12 @@
+class ApiError extends Error {
+  constructor(statusCode, message, details = null, retryAfter = null) {
+    super(message);
+    this.statusCode = statusCode;
+    this.details = details;
+    this.retryAfter = retryAfter;
+    this.isApiError = true;
+    Error.captureStackTrace(this, this.constructor);
+  }
+}
+
+module.exports = ApiError;
